@@ -1,3 +1,6 @@
+import json
+import os 
+
 def make_booking(name, service, date, time):
     return {"name": name, "service": service, "date": date, "time": time}
 
@@ -28,6 +31,17 @@ def slot_key(booking):
 def list_bookings(bookings):
     return sorted(bookings, key=slot_key)
 
+def save_bookings(bookings, filename):
+    with open(filename, "w") as f:
+        json.dump(bookings, f, indent=2)
+
+def load_bookings(filename):
+    try:
+        with open(filename, "r") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
 
 bookings = []
 
@@ -53,5 +67,33 @@ assert result[0]["time"] == "13:00"
 assert result[1]["time"] == "14:00"
 assert result[2]["time"] == "15:00"
 assert bookings[0]["time"] == "14:00"
+
+
+TEST_FILE = "test_bookings.json"
+if os.path.exists(TEST_FILE):
+    os.remove(TEST_FILE)
+
+assert load_bookings(TEST_FILE) == []
+
+saved = [make_booking("Amaka", "braids", "2026-12-20", "14:00")]
+save_bookings(saved, TEST_FILE)
+assert load_bookings(TEST_FILE) == saved
+
+os.remove(TEST_FILE)
+two_books = [make_booking("Dera", "Buzz-cut", "2026-12-10", "02:00"),
+             make_booking("Ada", "deep wave", "2026-12-14", "03:00")
+]
+save_bookings(two_books, TEST_FILE) 
+assert load_bookings(TEST_FILE) == two_books
+os.remove(TEST_FILE)
+
+empty_list = []
+save_bookings(empty_list, TEST_FILE)
+assert load_bookings(TEST_FILE) == []
+os.remove(TEST_FILE)
+
+# bad_file = load_bookings("bad.json")
+
+
 print("All tests passed")
 
