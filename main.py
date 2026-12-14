@@ -1,5 +1,5 @@
 from bookings import (load_bookings, list_bookings, validate_booking,  
-                      add_booking, save_bookings)
+                      add_booking, save_bookings, cancel_booking)
 
 FILENAME = "bookings.json"
 
@@ -24,6 +24,20 @@ def add_flow(bookings):
         else:
             print("That slot is already taken")
     
+# Canceling booking
+def cancel_flow(bookings):
+    date = input("please input the date: ").strip()
+    time = input("please input the time: ").strip()
+   
+    cancelled = cancel_booking(bookings, date, time)
+    if cancelled:
+        save_bookings(bookings, FILENAME)
+        print("Booking canceled.")
+    else:
+        print("No booking found at that date and time.")
+
+
+
 
 # The main 
 def main():
@@ -32,7 +46,7 @@ def main():
         print()
         print("1) List bookings")
         print("2) Add a booking")
-        print("3) Cancel a booking (coming soon)")
+        print("3) Cancel a booking")
         print("4) Quit")
         choice = input("Choose: ").strip()
         if choice == "1":
@@ -44,9 +58,9 @@ def main():
             
         elif choice == "2":
             add_flow(bookings)
-            
+        
         elif choice == "3":
-            print("Coming soon")
+            cancel_flow(bookings)
         elif choice == "4":
             print("Bye")
             break
