@@ -21,4 +21,22 @@ def add_booking(conn, name, service, date, time):
         return False
     conn.commit()
     return True
-    
+
+
+def cancel_booking(conn, date, time):
+    cur = conn.execute("DELETE FROM bookings WHERE date = ? AND time = ?",
+                 (date, time),
+                 )
+    conn.commit()
+    if cur:
+        return cur.rowcount > 0
+    return False
+
+def list_bookings(conn):
+    cur = conn.execute("SELECT name, service, date, time FROM bookings "
+                       "ORDER BY date, time"
+                       ) 
+    result = []
+    for r in cur.fetchall():
+        result.append({"name": r[0], "service": r[1], "date":r[2], "time" : r[3]})
+    return result
