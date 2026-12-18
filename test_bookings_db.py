@@ -48,7 +48,7 @@ add_three = [ add_booking(conn, "Emeka", "Polish", "2026-12-26", "14:00"),
            add_booking(conn, "Igwe", "Indomie", "2026-12-26", "13:00" )
 ]
 result = list_bookings(conn)
-print(result)
+
 assert len(result) == 3
 assert result[0]["time"] == "13:00"
 assert result[1]["time"] == "14:00"
