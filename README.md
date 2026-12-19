@@ -68,11 +68,17 @@ Enter a number to select an action.
 
 ## How to Run the Tests
 
-The project includes a test script that checks the main booking functions and their expected behaviour.
+The project include tests that checks the main booking functions and their expected behaviour.
 
-For the database tests: run python test_bookings_db.py with `python -m pytest` (you should see 9 passed)
+**Database tests (pytest):**
 
-the original script version run the tests using:
+```bash
+python -m pytest
+```
+
+You should see `9 passed`.
+
+Original tests (plain script): run them with:
 
 ```bash
 python test_bookings.py
@@ -86,7 +92,7 @@ python3 test_bookings.py
 
 ```
 
-If all tests pass, you should see:
+For the original script, you should see:" before the All tests passed block.
 
 ```text
 All tests passed
