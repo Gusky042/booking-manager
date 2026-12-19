@@ -17,7 +17,9 @@ A simple command-line booking management system built with Python that allows us
 ### Requirements
 
 - Tested with Python 3.14.
-- No external Python packages are required. The project uses Python's built-in modules.
+- The program itself needs no external packages.
+- Only the tests need pytest. Install it once with `python -m pip install pytest`.
+- then run `python -m pytest`
 
 ### 1. Clone the repository
 
@@ -68,18 +70,20 @@ Enter a number to select an action.
 
 The project includes a test script that checks the main booking functions and their expected behaviour.
 
-Run the tests using:
+For the database tests: run python test_bookings_db.py with `python -m pytest` (you should see 9 passed)
+
+the original script version run the tests using:
 
 ```bash
 python test_bookings.py
-python test_bookings_db.py
+
 ```
 
 Or:
 
 ```bash
 python3 test_bookings.py
-python3 test_bookings_db.py
+
 ```
 
 If all tests pass, you should see:
@@ -113,9 +117,10 @@ booking-manager/
 
 - **`test_bookings.py`:** Contains assertions that test the booking functions to ensure they behave as expected.
 
-- **`bookings_db.py`:** Contains the core booking logic. It actually creates the table, adds, cancels and lists bookings, and the database enforces the rules.
+- **`bookings_db.py`:** Contains the core booking logic. It creates the table, adds, cancels and lists bookings, and the database enforces the rules.
 
-- **`test_bookings_db.py`:** Contains assertions that test the booking functions to ensure they behave as expected. It tests against a fresh in-memory database.
+
+- **`test_bookings_db.py` :** pytest tests, where a fixture gives each test a fresh in-memory database.
 
 
 ## Design Decisions
@@ -143,6 +148,8 @@ booking-manager/
 
 - **":memory:" in tests:** Each test gets a fresh, empty database, so tests cannot affect each other.
 
+- **pytest fixture:** Each test asks for a fresh database, so tests cannot affect each other, and the setup is written once.
+
 ## What I Would Add Next
 
 - **Edit bookings:** Allow customers to change their existing booking details.
@@ -150,7 +157,7 @@ booking-manager/
 - **Customer contact details:** Collect phone numbers or email addresses for booking confirmations.
 - **Improved date and time validation:** Optionally reject past dates if the tool is used only for upcoming appointments.
 - **The database handles all:** Move the old JSON bookings into the database.
-- **More structured testing:** Expand the tests using the `pytest` library.
+- **More structured testing:** Convert the original tests in test_bookings.py to `pytest`.
 
 ## Technologies Used
 
@@ -163,6 +170,7 @@ booking-manager/
 - Lists and dictionaries
 - File handling
 - Assertions for testing
+- `pytest`
 
 ---
 
