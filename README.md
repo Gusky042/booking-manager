@@ -68,17 +68,17 @@ Enter a number to select an action.
 
 ## How to Run the Tests
 
-The project include tests that checks the main booking functions and their expected behaviour.
+The project include tests that check the main booking functions and their expected behaviour.
 
-**Database tests (pytest):**
+**pytest tests (database and validation)**
 
 ```bash
 python -m pytest
 ```
 
-You should see `9 passed`.
+You should see `17 passed`.
 
-Original tests (plain script): run them with:
+**Original tests (plain script): run them with**
 
 ```bash
 python test_bookings.py
@@ -92,7 +92,7 @@ python3 test_bookings.py
 
 ```
 
-For the original script, you should see:" before the All tests passed block.
+For the original script, you should see:
 
 ```text
 All tests passed
@@ -104,6 +104,8 @@ The tests cover:
 
 - test_bookings_db.py (database): the table refuses a duplicate slot, refuses a missing name, cancel returns True or False, and listing is sorted by date and time. Tests check row counts.
 
+- test_validation.py: It gives validate_booking a table of inputs, some good and some bad, and checks that the function returns the right list of problems each time. For a good booking, that list is empty. One test runs once for each row of a table (parametrize). Each row is either a good booking (no problems) or a bad one (the exact problem messages). The cases include an impossible date, a name made only of spaces, and two problems at once
+
 ## Project Files
 
 ```text
@@ -113,7 +115,8 @@ booking-manager/
 ├── bookings.py
 ├── test_bookings.py
 ├── bookings_db.py
-└── test_bookings_db.py
+├── test_bookings_db.py
+└── test_validation.py
  
 ```
 
@@ -127,6 +130,8 @@ booking-manager/
 
 
 - **`test_bookings_db.py` :** pytest tests, where a fixture gives each test a fresh in-memory database.
+
+- **`test_validation.py` :** pytest tests the validate_booking function using parametrize
 
 
 ## Design Decisions
